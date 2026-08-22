@@ -1,8 +1,25 @@
+// @ts-check
 import { createContext, useContext, useEffect, useState } from 'react';
 import { CART_STORAGE_KEY } from '../lib/constants';
 
-const CartContext = createContext(undefined);
+/**
+ * @typedef {Object} CartContextValue
+ * @property {CartItem[]} items
+ * @property {(product: { id: string }, options?: { color?: string, size?: string, quantity?: number }) => void} addItem
+ * @property {(key: string) => void} removeItem
+ * @property {(key: string, quantity: number) => void} updateQuantity
+ * @property {() => void} clearCart
+ * @property {number} itemCount
+ */
 
+const CartContext = createContext(/** @type {CartContextValue | undefined} */ (undefined));
+
+/**
+ * @param {string} productId
+ * @param {string} color
+ * @param {string} size
+ * @returns {string}
+ */
 function itemKey(productId, color, size) {
   return `${productId}::${color || ''}::${size || ''}`;
 }
@@ -12,6 +29,9 @@ function itemKey(productId, color, size) {
 // the chosen variant, and a quantity live here. This function also acts as
 // a sanitizer: it discards any other field an older cart version (or
 // someone editing localStorage by hand) might have left in there.
+/**
+ * @returns {CartItem[]}
+ */
 function loadInitialCart() {
   try {
     const raw = window.localStorage.getItem(CART_STORAGE_KEY);
@@ -31,6 +51,9 @@ function loadInitialCart() {
   }
 }
 
+/**
+ * @param {{ children: import('react').ReactNode }} props
+ */
 export function CartProvider({ children }) {
   const [items, setItems] = useState(loadInitialCart);
 
@@ -38,6 +61,10 @@ export function CartProvider({ children }) {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
+  /**
+   * @param {{ id: string }} product
+   * @param {{ color?: string, size?: string, quantity?: number }} [options]
+   */
   function addItem(product, { color = '', size = '', quantity = 1 } = {}) {
     const key = itemKey(product.id, color, size);
     setItems((prev) => {
@@ -49,10 +76,15 @@ export function CartProvider({ children }) {
     });
   }
 
+  /** @param {string} key */
   function removeItem(key) {
     setItems((prev) => prev.filter((i) => i.key !== key));
   }
 
+  /**
+   * @param {string} key
+   * @param {number} quantity
+   */
   function updateQuantity(key, quantity) {
     setItems((prev) => prev.map((i) => (i.key === key ? { ...i, quantity: Math.max(1, quantity) } : i)));
   }

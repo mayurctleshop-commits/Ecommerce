@@ -1,5 +1,8 @@
 export const LOW_STOCK_THRESHOLD = 5;
 export const PRODUCTS_PAGE_SIZE = 20;
+// Order cards are taller/denser than product cards (line items, status,
+// action buttons), so a smaller page size reads better in the admin list.
+export const ORDERS_PAGE_SIZE = 10;
 
 // Business WhatsApp number (digits only, with country code, no "+" or
 // spaces) — used to deep-link cart checkout and the site's WhatsApp icons

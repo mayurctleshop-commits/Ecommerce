@@ -1,3 +1,4 @@
+// @ts-check
 // No astral-plane emoji (🛍️/📷/🙏, anything needing a UTF-16 surrogate
 // pair) anywhere in this file, on purpose: they were arriving in the actual
 // WhatsApp message as U+FFFD replacement characters in this environment,
@@ -12,6 +13,10 @@ const DIVIDER = '──────────────────';
 // Matches the site's other en-IN timestamp formatting (see lib/products.js),
 // with time added since — unlike a delivery date — an order reference is
 // meaningful down to the minute it was placed.
+/**
+ * @param {Date} date
+ * @returns {string}
+ */
 function formatOrderTimestamp(date) {
   return date.toLocaleString('en-IN', {
     day: 'numeric',
@@ -32,6 +37,22 @@ function formatOrderTimestamp(date) {
 // photo" as a pre-filled wa.me text message can get.
 // Uses WhatsApp's own text formatting (*bold*, _italic_) so it renders
 // as a clean receipt in the chat rather than a wall of plain text.
+/**
+ * @typedef {Object} OrderMessageItem
+ * @property {string} name
+ * @property {string} [color]
+ * @property {string} [size]
+ * @property {number} quantity
+ * @property {number|string} unit_price
+ * @property {number|string} line_total
+ * @property {string} [imageUrl]
+ */
+/**
+ * @param {string} orderId
+ * @param {OrderMessageItem[]} items
+ * @param {number|string} total
+ * @returns {string}
+ */
 export function buildOrderMessage(orderId, items, total) {
   const ref = orderId.slice(0, 8).toUpperCase();
 
@@ -62,6 +83,10 @@ export function buildOrderMessage(orderId, items, total) {
 
 // Phone is optional on the contact form, so its line is only included when
 // the customer actually filled it in — no dangling "Phone: " line otherwise.
+/**
+ * @param {{ name: string, email: string, phone?: string, subject: string, message: string }} contact
+ * @returns {string}
+ */
 export function buildContactMessage({ name, email, phone, subject, message }) {
   const lines = ['Hello, I have a question from the website.', '', `Name: ${name}`, `Email: ${email}`];
   if (phone) lines.push(`Phone: ${phone}`);
@@ -69,6 +94,11 @@ export function buildContactMessage({ name, email, phone, subject, message }) {
   return lines.join('\n');
 }
 
+/**
+ * @param {string} message
+ * @param {string} [number]
+ * @returns {string}
+ */
 export function buildWhatsAppLink(message, number) {
   const encoded = encodeURIComponent(message);
   if (number) {

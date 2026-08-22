@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { cancelOrder, confirmOrder, listOrders, markDelivered } from '../../../lib/orders';
+import { cancelOrder, confirmOrder, listOrdersPage, markDelivered } from '../../../lib/orders';
 import ConfirmDialog from '../../../components/admin/ConfirmDialog';
 import { getBusinessErrorMessage } from '../../../lib/errors';
+import { ORDERS_PAGE_SIZE } from '../../../lib/constants';
 
 const STATUS_STYLES = {
   pending: 'bg-amber-50 text-amber-700',
@@ -43,6 +44,8 @@ function getDialogContent(pendingAction) {
 
 function OrdersList() {
   const [orders, setOrders] = useState([]);
+  const [count, setCount] = useState(0);
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [actioningId, setActioningId] = useState(null);
@@ -51,19 +54,24 @@ function OrdersList() {
 
   useEffect(() => {
     refresh();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
 
   async function refresh() {
     setLoading(true);
     setLoadError('');
     try {
-      setOrders(await listOrders());
+      const { orders: data, count: total } = await listOrdersPage({ page });
+      setOrders(data);
+      setCount(total);
     } catch (err) {
       setLoadError(err.message);
     } finally {
       setLoading(false);
     }
   }
+
+  const totalPages = Math.max(1, Math.ceil(count / ORDERS_PAGE_SIZE));
 
   async function handleDialogConfirm() {
     if (!pendingAction) return;
@@ -168,6 +176,28 @@ function OrdersList() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {!loading && totalPages > 1 && (
+        <div className="flex items-center justify-between mt-10">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            className="text-sm text-gray-600 hover:text-gray-900 disabled:opacity-40 transition-colors"
+          >
+            ← Previous
+          </button>
+          <span className="text-xs text-gray-400">Page {page} of {totalPages}</span>
+          <button
+            type="button"
+            disabled={page >= totalPages}
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            className="text-sm text-gray-600 hover:text-gray-900 disabled:opacity-40 transition-colors"
+          >
+            Next →
+          </button>
         </div>
       )}
 
