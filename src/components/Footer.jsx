@@ -1,4 +1,17 @@
 import { Link } from 'react-router-dom';
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, WHATSAPP_NUMBER } from '../lib/constants';
+
+const PhoneIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h1.5a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+  </svg>
+);
+
+const MailIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+  </svg>
+);
 
 const InstagramIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -21,31 +34,35 @@ const FacebookIcon = () => (
 const footerLinks = {
   Shop: [
     { label: 'All Products', to: '/products' },
-    { label: 'Electronics', to: '/products' },
-    { label: 'Toys & Games', to: '/products' },
-    { label: 'Cart', to: '/cart' },
-  ],
-  Account: [
-    { label: 'Home', to: '/' },
-    { label: 'Sign In', to: '/signin' },
     { label: 'Your Cart', to: '/cart' },
+  ],
+  Support: [
+    { label: 'About Us', to: '/about' },
+    { label: 'FAQ', to: '/faq' },
+    { label: 'Contact Us', to: '/contact' },
+    { label: 'Order & Delivery', to: '/order-delivery' },
+  ],
+  Legal: [
+    { label: 'Terms of Service', to: '/terms' },
+    { label: 'Privacy Policy', to: '/privacy' },
+    { label: 'Returns & Refunds', to: '/returns' },
   ],
 };
 
 const socialLinks = [
   { href: 'https://instagram.com', label: 'Instagram', Icon: InstagramIcon },
-  { href: 'https://wa.me/', label: 'WhatsApp', Icon: WhatsAppIcon },
+  { href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', Icon: WhatsAppIcon },
   { href: 'https://facebook.com', label: 'Facebook', Icon: FacebookIcon },
 ];
 
-function Footer({ showOrderBanner = true }) {
+function Footer({ showOrderBanner = true, showTopBorder = true }) {
   return (
-    <footer className="relative bg-white text-gray-900 mt-auto border-t border-gray-100 overflow-hidden">
+    <footer className={`relative bg-gray-950 text-gray-300 mt-auto overflow-hidden ${showTopBorder ? 'border-t-2 border-black' : ''}`}>
       {/* Order & Delivery banner */}
       {showOrderBanner && (
         <Link
           to="/order-delivery"
-          className="group flex items-center justify-center gap-3 bg-[#E8F8F1] hover:bg-[#E8F8F1] text-gray-900 px-5 py-3.5 transition-colors"
+          className="group flex items-center justify-center gap-3 bg-[#E8F8F1] hover:bg-[#DCF3E9] text-gray-900 px-5 py-3.5 transition-colors"
         >
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white shadow-sm text-green-500 flex-shrink-0">
             <WhatsAppIcon />
@@ -64,16 +81,34 @@ function Footer({ showOrderBanner = true }) {
 
       {/* Main Footer */}
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
 
           {/* Brand col */}
-          <div className="lg:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-2">
             <Link to="/" className="inline-block">
-              <img src="/logoo.png" alt="Mavur" className="h-30 w-auto" />
+              <img src="/logoo.png" alt="Mayur" className="h-24 w-auto" />
             </Link>
-            <p className="mt-4 text-sm text-gray-500 leading-relaxed max-w-xs">
+            <p className="mt-2 text-sm text-gray-400 leading-relaxed max-w-xs">
               Playful gadgets and kids' toys picked for quality. Fast delivery, easy returns, and a smile guaranteed.
             </p>
+
+            {/* Direct contact */}
+            <div className="flex flex-col gap-2.5 mt-6">
+              <a
+                href={`tel:+${WHATSAPP_NUMBER}`}
+                className="inline-flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                <PhoneIcon />
+                {CONTACT_PHONE_DISPLAY}
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                <MailIcon />
+                {CONTACT_EMAIL}
+              </a>
+            </div>
 
             {/* Social */}
             <div className="flex items-center gap-3 mt-7">
@@ -84,7 +119,7 @@ function Footer({ showOrderBanner = true }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 border border-gray-200 text-gray-500 hover:text-white hover:bg-gray-900 hover:border-gray-900 transition-all duration-200"
+                  className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-gray-900 hover:bg-white hover:border-white transition-all duration-200"
                 >
                   <Icon />
                 </a>
@@ -95,15 +130,15 @@ function Footer({ showOrderBanner = true }) {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <p className="text-xs font-semibold text-gray-900 uppercase tracking-widest mb-5">{category}</p>
+              <p className="text-xs font-semibold text-white uppercase tracking-widest mb-5">{category}</p>
               <ul className="flex flex-col gap-3">
                 {links.map(({ label, to }) => (
                   <li key={label}>
                     <Link
                       to={to}
-                      className="group inline-flex items-center text-sm text-gray-500 hover:text-gray-900 transition-colors"
+                      className="group inline-flex items-center text-sm text-gray-400 hover:text-white transition-colors"
                     >
-                      <span className="w-0 group-hover:w-2.5 h-px bg-gray-900 mr-0 group-hover:mr-2 transition-all duration-200" />
+                      <span className="w-0 group-hover:w-2.5 h-px bg-sky-400 mr-0 group-hover:mr-2 transition-all duration-200" />
                       {label}
                     </Link>
                   </li>
@@ -115,10 +150,10 @@ function Footer({ showOrderBanner = true }) {
       </div>
 
       {/* Bottom bar */}
-      <div className="relative border-t border-gray-100">
+      <div className="relative border-t border-white/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
-          <p className="text-xs text-gray-400">
-            © {new Date().getFullYear()} Mavur. All rights reserved.
+          <p className="text-xs text-gray-500">
+            © {new Date().getFullYear()} Mayur. All rights reserved.
           </p>
         </div>
       </div>

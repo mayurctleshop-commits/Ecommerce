@@ -1,5 +1,27 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { WHATSAPP_NUMBER } from '../lib/constants';
+
+const SearchIcon = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} {...props}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M18 10.5a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z" />
+  </svg>
+);
+
+const CloseIcon = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" {...props}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
+const CartIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h1.5l1.9 10.45a2 2 0 002 1.55h8.63a2 2 0 002-1.55L20.5 6H5.4" />
+    <circle cx="9" cy="20" r="1.4" />
+    <circle cx="17" cy="20" r="1.4" />
+  </svg>
+);
 
 const InstagramIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -21,62 +43,150 @@ const FacebookIcon = () => (
 
 const socialLinks = [
   { href: 'https://instagram.com', label: 'Instagram', Icon: InstagramIcon },
-  { href: 'https://wa.me/', label: 'WhatsApp', Icon: WhatsAppIcon },
+  { href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', Icon: WhatsAppIcon },
   { href: 'https://facebook.com', label: 'Facebook', Icon: FacebookIcon },
 ];
 
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/products', label: 'Collections' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
+  const [mobileSearchValue, setMobileSearchValue] = useState('');
+  const { itemCount } = useCart();
+  const navigate = useNavigate();
 
   const closeSidebar = () => setSidebarOpen(false);
 
+  function runSearch(term) {
+    const trimmed = term.trim();
+    if (!trimmed) return;
+    navigate(`/products?search=${encodeURIComponent(trimmed)}`);
+  }
+
+  function handleDesktopSearchSubmit(e) {
+    e.preventDefault();
+    runSearch(searchValue);
+    setSearchValue('');
+    setSearchOpen(false);
+  }
+
+  function handleMobileSearchSubmit(e) {
+    e.preventDefault();
+    runSearch(mobileSearchValue);
+    setMobileSearchValue('');
+    closeSidebar();
+  }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-50 bg-[#fcfcfc] border-b border-gray-100">
+      <header
+        className={`sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b transition-shadow duration-300 ${
+          scrolled ? 'border-gray-200 shadow-[0_1px_12px_rgba(0,0,0,0.04)]' : 'border-gray-100'
+        }`}
+      >
         <div className="relative flex items-center justify-between px-5 sm:px-8 h-16 sm:h-20">
 
           {/* Brand */}
-          <Link to="/" className="z-10">
-            <img src="/logoo.png" alt="Logo" className="h-20 w-auto" />
+          <Link to="/" className="z-10 shrink-0 transition-opacity hover:opacity-80">
+            <img src="/logoo.png" alt="Logo" className="h-9 sm:h-11 w-auto" />
           </Link>
 
           {/* Desktop Nav — absolutely centered */}
-          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2 bg-gray-100/70 rounded-full p-1">
             {navLinks.map(({ to, label }) => (
-              <Link key={label} to={to} className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
+              <NavLink
+                key={label}
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) =>
+                  `px-4 py-1.5 text-sm font-medium rounded-full transition-colors ${
+                    isActive ? 'bg-gray-900 text-white' : 'text-gray-500 hover:text-gray-900'
+                  }`
+                }
+              >
                 {label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
           {/* Desktop Right */}
-          <div className="hidden md:flex items-center gap-3 z-10">
+          <div className="hidden md:flex items-center gap-1.5 z-10">
+            <form onSubmit={handleDesktopSearchSubmit} className="flex items-center">
+              {searchOpen && (
+                <input
+                  type="text"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      setSearchOpen(false);
+                      setSearchValue('');
+                    }
+                  }}
+                  placeholder="Search products…"
+                  autoFocus
+                  className="w-44 lg:w-56 mr-1 px-4 py-2 text-sm text-gray-900 placeholder-gray-400 bg-gray-100/70 rounded-full focus:outline-none focus:ring-2 focus:ring-gray-900 transition-colors"
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => setSearchOpen((open) => !open)}
+                aria-label={searchOpen ? 'Close search' : 'Search'}
+                className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+              >
+                {searchOpen ? <CloseIcon className="w-4 h-4" /> : <SearchIcon className="w-4 h-4" />}
+              </button>
+            </form>
             {socialLinks.map(({ href, label, Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-                className="text-gray-400 hover:text-gray-900 transition-colors" aria-label={label}>
+                className="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors" aria-label={label}>
                 <Icon />
               </a>
             ))}
-            <div className="w-px h-4 bg-gray-200 mx-1" />
-            <Link to="/signin" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">Sign In</Link>
-            <Link to="/cart" className="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-700 transition-colors">
-              Cart (0)
+            <div className="w-px h-5 bg-gray-200 mx-2" />
+            <Link
+              to="/cart"
+              className="relative flex items-center gap-2 pl-4 pr-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-700 transition-colors"
+            >
+              <CartIcon />
+              Cart
+              {itemCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[1.15rem] h-[1.15rem] px-1 flex items-center justify-center rounded-full bg-white text-gray-900 text-[10px] font-semibold shadow ring-1 ring-black/5">
+                  {itemCount}
+                </span>
+              )}
             </Link>
           </div>
 
           {/* Mobile: Cart + Hamburger */}
-          <div className="flex md:hidden items-center gap-3 z-10">
-            <Link to="/cart" className="px-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-full hover:bg-gray-700 transition-colors">
-              Cart (0)
+          <div className="flex md:hidden items-center gap-2 z-10">
+            <Link to="/cart" className="relative flex items-center gap-1.5 pl-3 pr-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-full hover:bg-gray-700 transition-colors">
+              <CartIcon />
+              Cart
+              {itemCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[1.1rem] h-[1.1rem] px-1 flex items-center justify-center rounded-full bg-white text-gray-900 text-[9px] font-semibold shadow ring-1 ring-black/5">
+                  {itemCount}
+                </span>
+              )}
             </Link>
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-2 text-gray-600 hover:text-gray-900 transition-colors"
+              className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"
               aria-label="Open menu"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -87,69 +197,83 @@ function Navbar() {
         </div>
       </header>
 
-      {/* Sidebar Overlay */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/40 z-50 md:hidden"
-          onClick={closeSidebar}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Sidebar Drawer */}
+      {/* Mobile Menu — full-screen panel that drops down from the top,
+          rather than a side drawer, so it reads as one continuous surface
+          with the header instead of a narrow strip fighting for space. */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-[#fcfcfc] z-[60] shadow-2xl transform transition-transform duration-300 ease-in-out md:hidden flex flex-col
-          ${sidebarOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`fixed inset-0 z-[60] bg-white md:hidden flex flex-col transition-transform duration-300 ease-in-out ${
+          sidebarOpen ? 'translate-y-0' : '-translate-y-full'
+        }`}
       >
-        {/* Sidebar Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 flex-shrink-0">
           <Link to="/" onClick={closeSidebar}>
-            <img src="/logoo.png" alt="Logo" className="h-11 w-auto" />
+            <img src="/logoo.png" alt="Logo" className="h-9 w-auto" />
           </Link>
           <button
             onClick={closeSidebar}
-            className="p-2 text-gray-500 hover:text-gray-900 transition-colors rounded-lg hover:bg-gray-100"
+            className="p-2 text-gray-500 hover:text-gray-900 transition-colors rounded-full hover:bg-gray-100"
             aria-label="Close menu"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Nav Links */}
-        <nav className="flex flex-col px-5 py-6 gap-1 flex-1">
-          {navLinks.map(({ to, label }) => (
-            <Link
-              key={label}
-              to={to}
-              onClick={closeSidebar}
-              className="text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 px-3 py-3 rounded-xl transition-colors"
+        <div className="flex-1 overflow-y-auto">
+          {/* Search — full-width with its own tappable submit button, sized
+              for touch rather than squeezed into a narrow drawer. */}
+          <form onSubmit={handleMobileSearchSubmit} className="flex items-center gap-2 px-5 py-5">
+            <div className="relative flex-1">
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+              <input
+                type="search"
+                value={mobileSearchValue}
+                onChange={(e) => setMobileSearchValue(e.target.value)}
+                placeholder="Search products…"
+                className="w-full border border-gray-200 rounded-full pl-11 pr-4 py-3.5 text-base text-gray-900 placeholder-gray-400 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
+              />
+            </div>
+            <button
+              type="submit"
+              aria-label="Search"
+              className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-gray-900 text-white hover:bg-gray-700 transition-colors"
             >
-              {label}
+              <SearchIcon className="w-4 h-4" />
+            </button>
+          </form>
+
+          {/* Nav Links */}
+          <nav className="flex flex-col px-5 gap-1">
+            {navLinks.map(({ to, label }) => (
+              <NavLink
+                key={label}
+                to={to}
+                end={to === '/'}
+                onClick={closeSidebar}
+                className={({ isActive }) =>
+                  `text-base font-medium px-4 py-3.5 rounded-xl transition-colors ${
+                    isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+
+            <div className="h-px bg-gray-100 my-3" />
+
+            <Link
+              to="/cart"
+              onClick={closeSidebar}
+              className="text-base font-semibold text-white bg-gray-900 hover:bg-gray-700 px-4 py-3.5 rounded-xl transition-colors text-center mt-1"
+            >
+              Cart ({itemCount})
             </Link>
-          ))}
+          </nav>
+        </div>
 
-          <div className="h-px bg-gray-100 my-3" />
-
-          <Link
-            to="/signin"
-            onClick={closeSidebar}
-            className="text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 px-3 py-3 rounded-xl transition-colors"
-          >
-            Sign In
-          </Link>
-          <Link
-            to="/cart"
-            onClick={closeSidebar}
-            className="text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 px-3 py-3 rounded-xl transition-colors text-center mt-1"
-          >
-            Cart (0)
-          </Link>
-        </nav>
-
-        {/* Sidebar Footer — Social Icons */}
-        <div className="px-5 py-5 border-t border-gray-100">
+        {/* Footer — Social Icons */}
+        <div className="px-5 py-5 border-t border-gray-100 flex-shrink-0">
           <p className="text-xs text-gray-400 mb-3 font-medium">Follow us</p>
           <div className="flex items-center gap-3">
             {socialLinks.map(({ href, label, Icon }) => (
@@ -159,7 +283,7 @@ function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-400 transition-colors"
+                className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-400 transition-colors"
               >
                 <Icon />
               </a>

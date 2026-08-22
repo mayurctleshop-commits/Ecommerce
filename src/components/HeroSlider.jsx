@@ -1,11 +1,15 @@
 import { useState, useEffect, useCallback } from 'react';
 
-// TODO: replace these placeholder images with real banners
+// TODO: replace these placeholder images with real Mayur banners.
+// A slide previously hotlinked a *different* business's own S3 asset
+// (visible as "knoti" branding on the live homepage) — removed since
+// displaying another company's promotional content on this storefront
+// was actively wrong, not just a placeholder. These picsum.photos stock
+// images are still generic placeholders and still need replacing.
 const slides = [
-  { id: 1, image: 'https://knoti-live.s3.ap-south-1.amazonaws.com/01a72083-9892-4d94-b4dd-01fe6f7e625e.jpg', alt: 'Promo banner 1' },
+  { id: 1, image: 'https://picsum.photos/seed/mavur-hero-1/1600/500', alt: 'Promo banner 1' },
   { id: 2, image: 'https://picsum.photos/seed/mavur-hero-2/1600/500', alt: 'Promo banner 2' },
   { id: 3, image: 'https://picsum.photos/seed/mavur-hero-3/1600/500', alt: 'Promo banner 3' },
-  { id: 4, image: 'https://picsum.photos/seed/mavur-hero-4/1600/500', alt: 'Promo banner 4' },
 ];
 
 const AUTO_SCROLL_MS = 4000;

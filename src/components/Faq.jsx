@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { WHATSAPP_NUMBER } from '../lib/constants';
 
 const WhatsAppIcon = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -98,7 +99,7 @@ function Faq() {
             will get back to you right away.
           </p>
           <a
-            href="https://wa.me/"
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-700 text-sm font-semibold rounded-full px-5 py-3 transition-colors"

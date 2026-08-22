@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Faq from '../components/Faq';
 
 const ChatIcon = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth={1.7} viewBox="0 0 24 24" {...props}>
@@ -217,7 +216,24 @@ Add products to your cart, and your order is instantly sent to us on WhatsApp wi
           </div>
         </section>
 
-        <Faq />
+        {/* FAQ teaser */}
+        <section className="border-t border-gray-100">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">Still have questions?</h2>
+            <p className="mt-3 text-gray-500 text-base leading-relaxed max-w-md mx-auto">
+              Check our FAQ for answers on payments, delivery, cancellations, and more.
+            </p>
+            <Link
+              to="/faq"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-6 py-3.5 transition-colors"
+            >
+              Visit FAQ
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+              </svg>
+            </Link>
+          </div>
+        </section>
 
       </main>
 

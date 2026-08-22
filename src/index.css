@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+/* Admin panel palette — a premium pine/forest green, not a generic emerald.
+   mint-50 reuses the exact tint from the storefront's WhatsApp banner so the
+   admin side reads as the same brand, not a different app. */
+@theme {
+  --color-pine-950: #0d1f17;
+  --color-pine-900: #15291f;
+  --color-pine-800: #1e3a2a;
+  --color-forest-600: #1f7a52;
+  --color-forest-700: #186241;
+  --color-mint-50: #e8f8f1;
+  --color-mint-100: #d8f0e4;
+  --color-canvas: #f6faf7;
+  --color-mist: #e1ede6;
+}
