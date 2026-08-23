@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { WHATSAPP_NUMBER } from '../lib/constants';
 
-const LAST_UPDATED = 'August 22, 2026';
+const LAST_UPDATED = 'August 23, 2026';
 
 const sections = [
   {
@@ -11,91 +11,55 @@ const sections = [
     body: (
       <p>
         This policy explains how cancellations, returns, and refunds work for orders placed on the Mayur website.
-        It applies alongside our{' '}
-        <Link to="/terms" className="underline text-gray-900 hover:text-gray-700">
-          Terms of Service
-        </Link>
-        . Since every order is confirmed and tracked with you directly on WhatsApp, requesting a cancellation,
-        return, or refund is as simple as sending us a message there.
+        Please read this policy carefully. By placing an order, you agree to these terms.
       </p>
     ),
   },
   {
-    title: '2. When Your Order Can Be Cancelled',
+    title: '2. Refund Policy',
+    body: (
+      <p>
+        <strong>All products are non-refundable. Refunds are not available.</strong> We do not offer cash or bank refunds for any completed orders.
+      </p>
+    ),
+  },
+  {
+    title: '3. Return Eligibility & Mandatory Unboxing Video',
     body: (
       <>
         <p>
-          You can cancel or change your order free of charge any time before it's handed over to our courier
-          partner — just message us on WhatsApp with your order reference and we'll update or cancel it for you.
+          Returns are accepted only under eligible conditions (such as receiving a damaged, defective, incorrect, or missing item).
         </p>
-        <p>
-          Once an order has been handed over to the courier, it's already on its way to you and can no longer be
-          cancelled. From that point, the return options below apply once the item is delivered.
-        </p>
+        <div className="bg-red-50/50 border border-red-100 rounded-xl p-4 my-2 text-red-950">
+          <p className="font-semibold mb-2">CRITICAL REQUIREMENT:</p>
+          <p className="text-sm">
+            To request a return, the customer <strong>must record a complete, continuous unboxing video</strong> from the moment the package is opened.
+          </p>
+          <ul className="list-disc pl-5 mt-2 flex flex-col gap-1 text-sm">
+            <li>The video must show the shipping label clearly.</li>
+            <li>The video must be recorded in one single, continuous, unedited shot (no cuts, pauses, or edits).</li>
+            <li>The unboxing video is mandatory proof for verifying damaged, defective, incorrect, or missing items.</li>
+          </ul>
+          <p className="mt-2.5 font-semibold text-sm">
+            Without a valid unboxing video, return requests will not be accepted under any circumstances. Customers are not eligible for a return or refund without the required unboxing video.
+          </p>
+        </div>
       </>
     ),
   },
   {
-    title: '3. Damaged, Defective, or Incorrect Items',
+    title: '4. How to Request a Return',
     body: (
       <p>
-        If an item arrives damaged, defective, or different from what you ordered, message us on WhatsApp within{' '}
-        <strong className="text-gray-900">48 hours of delivery</strong> with photos of the item and its packaging.
-        We'll arrange a free replacement or a full refund — your choice. This guarantee applies to every order,
-        regardless of a product's individual refund policy below.
+        If your order meets the eligible conditions and you have the required unboxing video, message us on WhatsApp within 48 hours of delivery. Please provide your order reference number and send the complete unboxing video.
       </p>
     ),
   },
   {
-    title: '4. Product-Specific Refund Policy (Change of Mind)',
-    body: (
-      <>
-        <p>
-          Beyond the damage guarantee above, each product page shows whether that specific item is{' '}
-          <strong className="text-gray-900">Refundable</strong> or{' '}
-          <strong className="text-gray-900">Non-Refundable</strong>, and if refundable, the number of days after
-          delivery you have to request a refund (for example, 7, 14, or 30 days). Please check this before
-          ordering — it varies from product to product.
-        </p>
-        <p>To qualify for a change-of-mind refund on a refundable product, the item generally needs to be:</p>
-        <ul className="list-disc pl-5 flex flex-col gap-1.5">
-          <li>Unused, unworn, and in its original condition</li>
-          <li>In its original packaging, with any tags or accessories included</li>
-          <li>Requested within that product's stated refund window, counted from the delivery date</li>
-        </ul>
-        <p>
-          Items marked Non-Refundable on their product page can't be returned for a change of mind — only the
-          damage/defect guarantee in Section 3 applies to them.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: '5. How to Request a Cancellation, Return, or Refund',
+    title: '5. Exchanges',
     body: (
       <p>
-        Message us on WhatsApp with your order reference (and photos, for a damaged, defective, or incorrect item).
-        Our team will confirm your eligibility and walk you through the next steps — whether that's cancelling your
-        order, arranging a pickup or return, or processing a refund.
-      </p>
-    ),
-  },
-  {
-    title: '6. Refund Method & Timeline',
-    body: (
-      <p>
-        Since payments are arranged directly with you over WhatsApp (via UPI, bank transfer, or Cash on Delivery),
-        approved refunds are sent back the same way — typically to the UPI ID or bank account you paid from — once
-        we've confirmed the return. We aim to process approved refunds within 5–7 business days.
-      </p>
-    ),
-  },
-  {
-    title: '7. Exchanges',
-    body: (
-      <p>
-        Prefer a different size, color, or item instead of a refund? Let us know on WhatsApp — we're happy to
-        arrange an exchange where the item you'd like is in stock.
+        If a return request is approved based on the unboxing video proof, we will arrange for an exchange/replacement where the requested item is in stock.
       </p>
     ),
   },
