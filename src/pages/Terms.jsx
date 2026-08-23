@@ -11,7 +11,7 @@ const sections = [
     body: (
       <>
         <p>
-          These Terms of Service ("Terms") govern your use of the Mayur website and your orders placed through it.
+          These Terms of Service ("Terms") govern your use of the Mayureshops website and your orders placed through it.
           By browsing this site or placing an order, you agree to these Terms. If you don't agree, please don't use
           the site.
         </p>
@@ -130,7 +130,7 @@ const sections = [
     title: '10. Intellectual Property',
     body: (
       <p>
-        All content on this site — including the Mayur name, logo, product photography, and text — is our property
+        All content on this site — including the Mayureshops name, logo, product photography, and text — is our property
         or used with permission, and may not be copied, reproduced, or reused without our prior written consent.
       </p>
     ),
@@ -169,7 +169,7 @@ function Terms() {
             <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Legal</p>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-900">Terms of Service</h1>
             <p className="mt-5 text-gray-500 text-base leading-relaxed">
-              Please read these terms carefully before using the Mayur website or placing an order with us.
+              Please read these terms carefully before using the Mayureshops website or placing an order with us.
             </p>
             <p className="mt-3 text-xs text-gray-400">Last updated: {LAST_UPDATED}</p>
           </div>

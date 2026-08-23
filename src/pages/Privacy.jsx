@@ -10,7 +10,7 @@ const sections = [
     title: '1. Overview',
     body: (
       <p>
-        This Privacy Policy explains what information the Mayur website collects, how it's used, and who it's
+        This Privacy Policy explains what information the Mayureshops website collects, how it's used, and who it's
         shared with. We built this site to need as little of your personal information as possible — there are no
         customer accounts, and most of your order is actually arranged directly with us over WhatsApp rather than
         through this website.

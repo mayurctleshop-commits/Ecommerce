@@ -5,7 +5,7 @@ import { WHATSAPP_NUMBER } from '../lib/constants';
 
 const sections = [
   {
-    title: '1. What "Quality" Means at Mayur',
+    title: '1. What "Quality" Means at Mayureshops',
     body: (
       <p>
         For every product we add, we look for a good balance between four things:{' '}
@@ -22,7 +22,7 @@ const sections = [
     body: (
       <>
         <p>
-          We don't list everything that's available to us. Each product on Mayur is chosen because we believe it's
+          We don't list everything that's available to us. Each product on Mayureshops is chosen because we believe it's
           useful, reasonably made for its price point, and something we'd be comfortable recommending — not just
           because it looks good in a photo.
         </p>
@@ -39,7 +39,7 @@ const sections = [
       <p>
         Good quality should not always come with a high price. We keep prices honest by avoiding inflated markups
         and unnecessary middlemen — not by lowering our standards for what we're willing to sell. That's the whole
-        idea behind Mayur.
+        idea behind Mayureshops.
       </p>
     ),
   },
@@ -48,7 +48,7 @@ const sections = [
     body: (
       <>
         <p>
-          We want to be upfront: Mayur doesn't manufacture the products we sell, and we don't run our own lab
+          We want to be upfront: Mayureshops doesn't manufacture the products we sell, and we don't run our own lab
           testing or issue certifications. If a specific product carries a certification, warranty, or safety
           rating, that will be mentioned on that product's own page — we won't make a blanket claim that doesn't
           hold true for every item we sell.

@@ -37,7 +37,7 @@ const footerLinks = {
     { label: 'Your Cart', to: '/cart' },
   ],
   Support: [
-    { label: 'Why Choose Mayur', to: '/why-choose-mayur' },
+    { label: 'Why Choose Mayureshops', to: '/why-choose-mayur' },
     { label: 'Our Quality Promise', to: '/quality-promise' },
     { label: 'FAQ', to: '/faq' },
     { label: 'Contact Us', to: '/contact' },
@@ -66,7 +66,7 @@ function Footer({ showTopBorder = true }) {
           {/* Brand col */}
           <div className="sm:col-span-2 lg:col-span-2">
             <Link to="/" className="inline-block">
-              <img src="/logoo.png" alt="Mayur" className="h-24 w-auto" />
+              <img src="/logoo.png" alt="Mayureshops" className="h-24 w-auto" />
             </Link>
             <p className="mt-2 text-sm text-white/70 leading-relaxed max-w-xs">
               Playful gadgets and kids' toys picked for quality. Fast delivery, easy returns, and a smile guaranteed.
@@ -133,7 +133,7 @@ function Footer({ showTopBorder = true }) {
       <div className="relative border-t border-white/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
           <p className="text-xs text-white/50">
-            © {new Date().getFullYear()} Mayur. All rights reserved.
+            © {new Date().getFullYear()} Mayureshops. All rights reserved.
           </p>
         </div>
       </div>

@@ -98,7 +98,7 @@ function WhyChooseMayur() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-6">Why Mayur</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-6">Why Mayureshops</p>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 leading-[1.05]">
                 Good products.
                 <br />
@@ -109,7 +109,7 @@ function WhyChooseMayur() {
             </div>
             <div className="lg:col-span-4 lg:pt-16">
               <p className="text-base sm:text-lg text-gray-500 leading-relaxed">
-                Mayur exists on one idea: quality and affordability aren't opposites. We pick products that earn
+                Mayureshops exists on one idea: quality and affordability aren't opposites. We pick products that earn
                 their place — useful, well-made, and priced fairly.
               </p>
               <div className="mt-8 flex flex-col gap-3.5 border-t border-gray-100 pt-6">
@@ -144,7 +144,7 @@ function WhyChooseMayur() {
               to change that.
             </p>
             <p className="mt-4 text-base text-gray-500 leading-relaxed max-w-2xl">
-              Mayur exists to offer good-quality, useful products at prices that don't ask you to compromise. Every
+              Mayureshops exists to offer good-quality, useful products at prices that don't ask you to compromise. Every
               product we add is picked with that one idea in mind.
             </p>
           </div>
@@ -155,9 +155,9 @@ function WhyChooseMayur() {
       <section className="bg-gray-50 py-20 sm:py-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="max-w-xl mb-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">The Mayur difference</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">The Mayureshops difference</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-              Here's why customers choose Mayur
+              Here's why customers choose Mayureshops
             </h2>
           </div>
 
@@ -185,7 +185,7 @@ function WhyChooseMayur() {
             Affordable doesn't have to feel ordinary.
           </h2>
           <p className="mt-5 text-base sm:text-lg text-gray-400 max-w-lg mx-auto">
-            Every product on Mayur is picked to hold up to that standard — not just to be cheap.
+            Every product on Mayureshops is picked to hold up to that standard — not just to be cheap.
           </p>
           <p className="mt-10 text-xs font-semibold uppercase tracking-[0.3em] text-white/40">
             Quality · Value · Simplicity

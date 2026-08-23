@@ -59,7 +59,7 @@ function RouteFallback() {
         </svg>
         {/* logo inside ring */}
         <div className="absolute inset-1.5 rounded-2xl bg-white shadow-md flex items-center justify-center overflow-hidden">
-          <img src="/logoo.png" alt="Mayur" className="w-8 h-8 object-contain" />
+          <img src="/logoo.png" alt="Mayureshops" className="w-8 h-8 object-contain" />
         </div>
       </div>
 

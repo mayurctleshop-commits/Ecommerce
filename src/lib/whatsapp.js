@@ -68,7 +68,7 @@ export function buildOrderMessage(orderId, items, total) {
   });
 
   return [
-    '*NEW ORDER — MAYUR*',
+    '*NEW ORDER — MAYURESHOPS*',
     `Ref: *${ref}*`,
     `Placed: ${formatOrderTimestamp(new Date())}`,
     DIVIDER,
@@ -77,7 +77,7 @@ export function buildOrderMessage(orderId, items, total) {
     `*Total: ₹${Number(total).toFixed(2)}*`,
     '',
     'Please confirm product availability and delivery timeline.',
-    'Thank you for shopping with Mayur!',
+    'Thank you for shopping with Mayureshops!',
   ].join('\n');
 }
 

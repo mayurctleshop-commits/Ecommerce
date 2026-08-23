@@ -10,7 +10,7 @@ const sections = [
     title: '1. Overview',
     body: (
       <p>
-        This policy explains how cancellations, returns, and refunds work for orders placed on the Mayur website.
+        This policy explains how cancellations, returns, and refunds work for orders placed on the Mayureshops website.
         Please read this policy carefully. By placing an order, you agree to these terms.
       </p>
     ),

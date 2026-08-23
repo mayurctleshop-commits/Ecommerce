@@ -106,7 +106,7 @@ Add products to your cart, and your order is instantly sent to us on WhatsApp wi
                     <WhatsAppIcon className="w-5 h-5 text-white" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">Mayur Support</p>
+                    <p className="text-sm font-semibold text-gray-900">Mayureshops Support</p>
                     <p className="text-xs text-gray-400 flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       Online
