@@ -30,7 +30,7 @@ alter table public.orders add constraint orders_status_check
 create table if not exists public.order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders(id) on delete cascade,
-  product_id uuid not null references public.products(id) on delete restrict,
+  product_id uuid references public.products(id) on delete set null,
   product_name text not null,
   unit_price numeric(10,2) not null check (unit_price >= 0),
   quantity integer not null check (quantity > 0),

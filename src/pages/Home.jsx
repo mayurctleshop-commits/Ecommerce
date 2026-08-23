@@ -7,7 +7,9 @@ import ProductCard from '../components/ProductCard';
 import ProductCardSkeleton from '../components/ProductCardSkeleton';
 import CategoryFilterModal from '../components/CategoryFilterModal';
 import QuickViewModal from '../components/QuickViewModal';
+import WhyChooseMayurSection from '../components/WhyChooseMayur';
 import { listCategories, listProducts } from '../lib/products';
+import { listActiveSlides } from '../lib/slider';
 
 const FEATURED_COUNT = 12;
 
@@ -18,6 +20,7 @@ const CategoryIcon = (props) => (
 );
 
 function Home() {
+  const [slides, setSlides] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategoryIds, setSelectedCategoryIds] = useState([]);
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
@@ -26,6 +29,14 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
+
+  // Fetch active slider slides on mount (silently — homepage won't crash if
+  // the table doesn't exist or there are no slides yet)
+  useEffect(() => {
+    listActiveSlides()
+      .then(setSlides)
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     listCategories()
@@ -54,7 +65,7 @@ function Home() {
 
       {/* Hero Section */}
       <main className="relative bg-white">
-        <HeroSlider />
+        <HeroSlider slides={slides} />
 
         <section className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
           <div className="relative flex items-center justify-center mb-6">
@@ -87,7 +98,7 @@ function Home() {
                     key={cat.id}
                     type="button"
                     onClick={() => removeCategory(cat.id)}
-                    className="group inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-gray-900 text-white text-xs font-medium hover:bg-gray-700 transition-colors"
+                    className="group inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-brand-green text-white text-xs font-medium hover:bg-brand-green-dark transition-colors"
                   >
                     {cat.name}
                     <span className="text-white/60 group-hover:text-white">✕</span>
@@ -129,6 +140,8 @@ function Home() {
             </div>
           )}
         </section>
+
+        <WhyChooseMayurSection />
       </main>
 
       <Footer showTopBorder={false} />

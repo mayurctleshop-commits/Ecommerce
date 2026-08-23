@@ -130,7 +130,7 @@ function Cart() {
             </Link>
           </div>
         </main>
-        <Footer showOrderBanner={false} />
+        <Footer />
       </div>
     );
   }
@@ -234,10 +234,13 @@ function Cart() {
               })}
             </div>
 
-            <div className="flex items-center justify-between border-t border-gray-100 pt-6">
-              <p className="text-sm text-gray-500">Subtotal</p>
-              <p className="text-lg font-semibold text-gray-900">₹{subtotal.toFixed(2)}</p>
-            </div>
+           <div className="flex items-center justify-between border-t border-gray-100 pt-6">
+  <div>
+    <p className="text-sm text-gray-500">Subtotal</p>
+    <p className="text-xs text-gray-400 mt-1">Delivery charges not included</p>
+  </div>
+  <p className="text-lg font-semibold text-gray-900">₹{subtotal.toFixed(2)}</p>
+</div>
 
             {submitError && <p className="text-xs text-red-500 mt-4 text-center">{submitError}</p>}
 
@@ -256,7 +259,7 @@ function Cart() {
         )}
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

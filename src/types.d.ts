@@ -1,4 +1,18 @@
+/// <reference types="vite/client" />
 // Shared ambient type declarations for JSDoc-based type-checking.
+
+interface SliderSlide {
+  id: string;
+  cloudinary_url: string;
+  cloudinary_public_id: string;
+  title: string | null;
+  subtitle: string | null;
+  button_text: string | null;
+  button_link: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+}
 //
 // This file has no import/export statements, so TypeScript treats it as a
 // global script: every type below is usable by name in any JSDoc comment

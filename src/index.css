@@ -13,4 +13,10 @@
   --color-mint-100: #d8f0e4;
   --color-canvas: #f6faf7;
   --color-mist: #e1ede6;
+
+  /* Storefront primary button color — pure black, kept as a token (rather
+     than gray-900 inline everywhere) so switching it site-wide is a single
+     edit here instead of hunting through every page. */
+  --color-brand-green: #000000;
+  --color-brand-green-dark: #1a1a1a;
 }

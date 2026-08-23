@@ -68,7 +68,7 @@ function CategoryFilterModal({ categories, selectedIds, onApply, onClose }) {
                   >
                     <span
                       className={`flex-shrink-0 w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
-                        checked ? 'bg-gray-900 border-gray-900' : 'border-gray-300'
+                        checked ? 'bg-brand-green border-brand-green' : 'border-gray-300'
                       }`}
                     >
                       {checked && <CheckIcon className="w-3 h-3 text-white" />}
@@ -94,7 +94,7 @@ function CategoryFilterModal({ categories, selectedIds, onApply, onClose }) {
           <button
             type="button"
             onClick={handleApply}
-            className="text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-6 py-2.5 transition-colors"
+            className="text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-6 py-2.5 transition-colors"
           >
             Apply{draftIds.length > 0 ? ` (${draftIds.length})` : ''}
           </button>

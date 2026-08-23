@@ -78,7 +78,7 @@ function ProductFilters({
             onClick={() => onCategoryChange('')}
             className={`group flex items-center gap-2 shrink-0 px-4 py-2.5 rounded-2xl border transition-all ${
               categoryId === ''
-                ? 'bg-gray-900 border-gray-900 text-white shadow-sm'
+                ? 'bg-brand-green border-brand-green text-white shadow-sm'
                 : 'bg-gray-50 border-transparent text-gray-600 hover:bg-gray-100'
             }`}
           >
@@ -95,7 +95,7 @@ function ProductFilters({
                 onClick={() => onCategoryChange(cat.id)}
                 className={`group flex items-center gap-2 shrink-0 px-4 py-2.5 rounded-2xl border transition-all ${
                   active
-                    ? 'bg-gray-900 border-gray-900 text-white shadow-sm'
+                    ? 'bg-brand-green border-brand-green text-white shadow-sm'
                     : 'bg-gray-50 border-transparent text-gray-600 hover:bg-gray-100'
                 }`}
               >

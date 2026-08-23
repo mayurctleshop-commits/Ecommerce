@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { deleteProduct, getPrimaryImageUrl, listCategories, listProducts } from '../../../lib/products';
 import { PRODUCTS_PAGE_SIZE } from '../../../lib/constants';
 import StockBadge from '../../../components/StockBadge';
+import ConfirmDialog from '../../../components/admin/ConfirmDialog';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 
 function ProductsList() {
   const [products, setProducts] = useState([]);
@@ -15,6 +17,7 @@ function ProductsList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [deletingId, setDeletingId] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   useEffect(() => {
     listCategories().then(setCategories).catch((err) => setError(err.message));
@@ -45,14 +48,20 @@ function ProductsList() {
     setSearch(searchInput);
   }
 
-  async function handleDelete(product) {
-    if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
-    setDeletingId(product.id);
+  function handleDelete(product) {
+    setDeleteTarget(product);
+  }
+
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    setDeletingId(deleteTarget.id);
     try {
-      await deleteProduct(product.id);
+      await deleteProduct(deleteTarget.id);
+      setDeleteTarget(null);
       await refresh();
     } catch (err) {
       setError(err.message);
+      setDeleteTarget(null);
     } finally {
       setDeletingId(null);
     }
@@ -127,8 +136,13 @@ function ProductsList() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-5 py-10 text-center text-gray-400">
-                    Loading…
+                  <td colSpan={5} className="px-5 py-14 text-center">
+                    <div className="flex flex-col items-center justify-center gap-3">
+                      <LoadingSpinner size="lg" color="forest" />
+                      <p className="text-xs font-medium tracking-widest uppercase text-gray-400 animate-pulse">
+                        Loading products…
+                      </p>
+                    </div>
                   </td>
                 </tr>
               ) : products.length === 0 ? (
@@ -198,7 +212,12 @@ function ProductsList() {
         {/* Mobile: card list, no horizontal scroll needed */}
         <div className="sm:hidden divide-y divide-gray-50">
           {loading ? (
-            <p className="px-5 py-10 text-center text-sm text-gray-400">Loading…</p>
+            <div className="flex flex-col items-center justify-center py-14 gap-3">
+              <LoadingSpinner size="lg" color="forest" />
+              <p className="text-xs font-medium tracking-widest uppercase text-gray-400 animate-pulse">
+                Loading products…
+              </p>
+            </div>
           ) : products.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-gray-400">No products found.</p>
           ) : (
@@ -285,6 +304,19 @@ function ProductsList() {
           </button>
         </div>
       )}
+
+      {/* Product delete confirmation modal */}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title={`Delete "${deleteTarget?.name}"?`}
+        message="This product and its image attachments will be permanently removed. This cannot be undone."
+        tone="danger"
+        confirmLabel="Delete product"
+        dismissLabel="Cancel"
+        loading={Boolean(deletingId)}
+        onConfirm={handleConfirmDelete}
+        onDismiss={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

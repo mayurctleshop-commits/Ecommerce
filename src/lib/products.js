@@ -1,5 +1,6 @@
 import { supabase } from './supabaseClient';
 import { PRODUCTS_PAGE_SIZE } from './constants';
+import { uploadToCloudinary } from './cloudinary';
 
 const PRODUCT_IMAGES_SELECT = 'id, is_primary, sort_order, media(id, url, filename)';
 
@@ -90,6 +91,21 @@ export async function createCategory(name) {
   return data;
 }
 
+export async function deleteCategory(id) {
+  // Unassign any products that reference this category first so that the
+  // FK constraint doesn't block the delete (e.g. the "Electronics" category
+  // that already has products linked to it).
+  const { error: unlinkError } = await supabase
+    .from('products')
+    .update({ category_id: null })
+    .eq('category_id', id);
+  if (unlinkError) throw unlinkError;
+
+  const { error } = await supabase.from('categories').delete().eq('id', id);
+  if (error) throw error;
+  categoriesCache = null;
+}
+
 // ---------------------------------------------------------------------------
 // Products
 // ---------------------------------------------------------------------------
@@ -175,6 +191,9 @@ export async function updateProduct(id, payload) {
 }
 
 export async function deleteProduct(id) {
+  // Remove product_images join rows first
+  await supabase.from('product_images').delete().eq('product_id', id);
+
   const { error } = await supabase.from('products').delete().eq('id', id);
   if (error) throw error;
 }
@@ -207,23 +226,19 @@ export async function listMedia() {
 }
 
 export async function uploadMedia(file) {
-  const ext = file.name.includes('.') ? file.name.split('.').pop() : 'bin';
-  const path = `${crypto.randomUUID()}.${ext}`;
-
-  const { error: uploadError } = await supabase.storage.from('product-images').upload(path, file);
-  if (uploadError) throw uploadError;
-
-  const { data: urlData } = supabase.storage.from('product-images').getPublicUrl(path);
+  const uploaded = await uploadToCloudinary(file);
 
   const { data, error } = await supabase
     .from('media')
-    .insert({ storage_path: path, url: urlData.publicUrl, filename: file.name, size_bytes: file.size })
+    .insert({
+      storage_path: uploaded.publicId,
+      url: uploaded.url,
+      filename: file.name,
+      size_bytes: uploaded.bytes || file.size,
+    })
     .select()
     .single();
 
-  if (error) {
-    await supabase.storage.from('product-images').remove([path]);
-    throw error;
-  }
+  if (error) throw error;
   return data;
 }

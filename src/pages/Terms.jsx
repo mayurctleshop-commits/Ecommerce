@@ -212,7 +212,7 @@ function Terms() {
         </section>
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

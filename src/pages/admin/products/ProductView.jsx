@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteProduct, getProduct } from '../../../lib/products';
 import StockBadge from '../../../components/StockBadge';
+import ConfirmDialog from '../../../components/admin/ConfirmDialog';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 
 function ProductView() {
   const { id } = useParams();
@@ -10,6 +12,7 @@ function ProductView() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   useEffect(() => {
     getProduct(id)
@@ -18,8 +21,7 @@ function ProductView() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  async function handleDelete() {
-    if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
+  async function handleConfirmDelete() {
     setDeleting(true);
     try {
       await deleteProduct(id);
@@ -27,10 +29,20 @@ function ProductView() {
     } catch (err) {
       setError(err.message);
       setDeleting(false);
+      setDeleteOpen(false);
     }
   }
 
-  if (loading) return <p className="text-sm text-gray-400">Loading…</p>;
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center py-24 gap-4">
+        <LoadingSpinner size="lg" color="forest" />
+        <p className="text-xs font-medium tracking-widest uppercase text-gray-400 animate-pulse">
+          Loading product…
+        </p>
+      </div>
+    );
+  }
   if (error) return <p className="text-sm text-red-500">{error}</p>;
   if (!product) return null;
 
@@ -56,7 +68,7 @@ function ProductView() {
           </Link>
           <button
             type="button"
-            onClick={handleDelete}
+            onClick={() => setDeleteOpen(true)}
             disabled={deleting}
             className="text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg px-4 py-2 transition-colors disabled:opacity-50"
           >
@@ -172,6 +184,18 @@ function ProductView() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={deleteOpen}
+        title={`Delete "${product.name}"?`}
+        message="This product and its image attachments will be permanently removed. This cannot be undone."
+        tone="danger"
+        confirmLabel="Delete product"
+        dismissLabel="Cancel"
+        loading={deleting}
+        onConfirm={handleConfirmDelete}
+        onDismiss={() => setDeleteOpen(false)}
+      />
     </div>
   );
 }

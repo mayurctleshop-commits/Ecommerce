@@ -9,7 +9,7 @@ function Faq() {
       <main className="flex-1">
         <FaqSection />
       </main>
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

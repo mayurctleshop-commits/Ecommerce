@@ -183,7 +183,7 @@ function Privacy() {
         </section>
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

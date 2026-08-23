@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import ConfirmDialog from '../../components/admin/ConfirmDialog';
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', end: true },
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/orders', label: 'Orders' },
+  { to: '/admin/slider', label: 'Hero Slider' },
 ];
 
 function SidebarNav({ location, onNavigate }) {
@@ -32,12 +34,12 @@ function SidebarNav({ location, onNavigate }) {
   );
 }
 
-function SidebarFooter({ user, signOut }) {
+function SidebarFooter({ user, onSignOutClick }) {
   return (
     <div className="px-3 py-4 border-t border-white/10">
       <p className="text-xs text-white/40 truncate mb-2 px-2">{user?.email}</p>
       <button
-        onClick={() => signOut()}
+        onClick={onSignOutClick}
         className="w-full flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium bg-white text-black"
       >
         <svg
@@ -59,13 +61,14 @@ function AdminLayout() {
   const { user, signOut } = useAuth();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
 
   const closeSidebar = () => setSidebarOpen(false);
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col lg:flex-row">
       {/* Mobile top bar */}
-      <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-gradient-to-b from-pine-950 to-pine-900 text-white">
+      <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-black text-white">
         <div className="flex items-center gap-2.5">
           <img src="/logoo.png" alt="Logo" className="h-8 w-auto" />
           <p className="text-sm font-bold tracking-tight">Admin Panel</p>
@@ -88,7 +91,7 @@ function AdminLayout() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed top-0 left-0 h-full w-72 max-w-[80vw] bg-gradient-to-b from-pine-950 to-pine-900 text-white z-[60] shadow-2xl transform transition-transform duration-300 ease-in-out lg:hidden flex flex-col
+        className={`fixed top-0 left-0 h-full w-72 max-w-[80vw] bg-black text-white z-[60] shadow-2xl transform transition-transform duration-300 ease-in-out lg:hidden flex flex-col
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
         <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
@@ -107,22 +110,36 @@ function AdminLayout() {
           </button>
         </div>
         <SidebarNav location={location} onNavigate={closeSidebar} />
-        <SidebarFooter user={user} signOut={signOut} />
+        <SidebarFooter user={user} onSignOutClick={() => setLogoutConfirmOpen(true)} />
       </div>
 
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex w-60 shrink-0 bg-gradient-to-b from-pine-950 to-pine-900 text-white flex-col">
+      <aside className="hidden lg:flex w-60 shrink-0 bg-black text-white flex-col">
         <div className="px-5 py-5 border-b border-white/10 flex items-center gap-2.5">
           <img src="/logoo.png" alt="Logo" className="h-8 w-auto" />
           <p className="text-sm font-bold tracking-tight">Admin Panel</p>
         </div>
         <SidebarNav location={location} />
-        <SidebarFooter user={user} signOut={signOut} />
+        <SidebarFooter user={user} onSignOutClick={() => setLogoutConfirmOpen(true)} />
       </aside>
 
       <main className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
         <Outlet />
       </main>
+
+      <ConfirmDialog
+        open={logoutConfirmOpen}
+        title="Confirm Sign Out"
+        message="Are you sure you want to sign out of the admin panel?"
+        tone="default"
+        confirmLabel="Sign out"
+        dismissLabel="Cancel"
+        onConfirm={() => {
+          setLogoutConfirmOpen(false);
+          signOut();
+        }}
+        onDismiss={() => setLogoutConfirmOpen(false)}
+      />
     </div>
   );
 }

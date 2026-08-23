@@ -58,3 +58,27 @@ export async function markDelivered(orderId) {
   if (error) throw error;
   return data;
 }
+
+// Deletes order_items first (FK constraint) then the order itself.
+export async function deleteOrder(orderId) {
+  const { error: itemsError } = await supabase
+    .from('order_items')
+    .delete()
+    .eq('order_id', orderId);
+  if (itemsError) throw itemsError;
+
+  const { error } = await supabase.from('orders').delete().eq('id', orderId);
+  if (error) throw error;
+}
+
+// Wipes every order_item then every order — mirrors the safe SQL order:
+// DELETE FROM order_items; DELETE FROM orders;
+// .not('id', 'is', null) means WHERE id IS NOT NULL, which matches all rows
+// regardless of column type (unlike .neq('id', '') which breaks on UUIDs).
+export async function clearAllOrders() {
+  const { error: itemsError } = await supabase.from('order_items').delete().not('id', 'is', null);
+  if (itemsError) throw itemsError;
+
+  const { error } = await supabase.from('orders').delete().not('id', 'is', null);
+  if (error) throw error;
+}

@@ -70,7 +70,7 @@ function OrderStatusDonut({ breakdown }) {
           </div>
 
           <ul className="flex flex-col gap-2.5">
-            {breakdown.map((b, i) => {
+            {breakdown.map((b) => {
               const segIndex = segments.findIndex((s) => s.status === b.status);
               return (
                 <li

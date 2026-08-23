@@ -86,7 +86,7 @@ function QuickViewModal({ product, onClose }) {
                     type="button"
                     onClick={() => setColor(c)}
                     className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                      color === c ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
+                      color === c ? 'border-brand-green bg-brand-green text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
                     }`}
                   >
                     {c}
@@ -106,7 +106,7 @@ function QuickViewModal({ product, onClose }) {
                     type="button"
                     onClick={() => setSize(s)}
                     className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                      size === s ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
+                      size === s ? 'border-brand-green bg-brand-green text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
                     }`}
                   >
                     {s}
@@ -147,7 +147,7 @@ function QuickViewModal({ product, onClose }) {
               type="button"
               onClick={handleAddToCart}
               disabled={outOfStock}
-              className="flex-1 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-5 py-3 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex-1 text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-5 py-3 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {outOfStock ? 'Out of Stock' : 'Add to Cart'}
             </button>

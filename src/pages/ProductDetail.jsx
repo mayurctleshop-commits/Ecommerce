@@ -88,7 +88,7 @@ function ProductDetail() {
             </div>
           </div>
         </main>
-        <Footer showOrderBanner={false} />
+        <Footer />
       </div>
     );
   }
@@ -103,7 +103,7 @@ function ProductDetail() {
             Back to all products
           </Link>
         </main>
-        <Footer showOrderBanner={false} />
+        <Footer />
       </div>
     );
   }
@@ -137,9 +137,8 @@ function ProductDetail() {
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImage(img.media.url)}
-                    className={`w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-colors ${
-                      activeImage === img.media.url ? 'border-gray-900' : 'border-transparent hover:border-gray-200'
-                    }`}
+                    className={`w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-colors ${activeImage === img.media.url ? 'border-gray-900' : 'border-transparent hover:border-gray-200'
+                      }`}
                   >
                     <img src={img.media.url} alt={img.media.filename} loading="lazy" className="w-full h-full object-cover" />
                   </button>
@@ -173,10 +172,7 @@ function ProductDetail() {
               )}
             </div>
 
-            <div>
-              <p className="text-xs font-medium text-gray-700 mb-1.5">Description</p>
-              <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{product.description}</p>
-            </div>
+          
 
             {product.colors?.length > 0 && (
               <div>
@@ -187,9 +183,8 @@ function ProductDetail() {
                       key={c}
                       type="button"
                       onClick={() => setColor(c)}
-                      className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                        color === c ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
-                      }`}
+                      className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${color === c ? 'border-brand-green bg-brand-green text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
+                        }`}
                     >
                       {c}
                     </button>
@@ -207,9 +202,8 @@ function ProductDetail() {
                       key={s}
                       type="button"
                       onClick={() => setSize(s)}
-                      className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                        size === s ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
-                      }`}
+                      className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${size === s ? 'border-brand-green bg-brand-green text-white' : 'border-gray-200 text-gray-700 hover:border-gray-400'
+                        }`}
                     >
                       {s}
                     </button>
@@ -248,10 +242,14 @@ function ProductDetail() {
               type="button"
               onClick={handleAddToCart}
               disabled={outOfStock}
-              className="w-full sm:w-auto text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-8 py-3.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-8 py-3.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {outOfStock ? 'Out of Stock' : 'Add to Cart'}
             </button>
+              <div className="mt-4">
+              <h4 className="text-lg font-medium text-gray-700 mb-1.5">Product Description</h4>
+              <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{product.description}</p>
+            </div>
 
             {/* Refund & delivery */}
             <div className="flex flex-col gap-3 rounded-2xl bg-gray-50 p-4">
@@ -275,7 +273,11 @@ function ProductDetail() {
                     'Non-Refundable'
                   )}
                 </span>
+                
               </div>
+              <p className="text-sm text-gray-500">
+  Delivery charges are not included.
+</p>
             </div>
 
             {/* Specifications */}
@@ -330,7 +332,7 @@ function ProductDetail() {
         )}
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

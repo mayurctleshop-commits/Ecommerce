@@ -37,7 +37,8 @@ const footerLinks = {
     { label: 'Your Cart', to: '/cart' },
   ],
   Support: [
-    { label: 'About Us', to: '/about' },
+    { label: 'Why Choose Mayur', to: '/why-choose-mayur' },
+    { label: 'Our Quality Promise', to: '/quality-promise' },
     { label: 'FAQ', to: '/faq' },
     { label: 'Contact Us', to: '/contact' },
     { label: 'Order & Delivery', to: '/order-delivery' },
@@ -50,37 +51,16 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { href: 'https://instagram.com', label: 'Instagram', Icon: InstagramIcon },
+  { href: 'https://www.instagram.com/_mayur_eshop_?igsi=bHF3bHBjbHVmYWp4', label: 'Instagram', Icon: InstagramIcon },
   { href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', Icon: WhatsAppIcon },
-  { href: 'https://facebook.com', label: 'Facebook', Icon: FacebookIcon },
+  { href: 'https://www.facebook.com/share/1L8a7aCUZi/', label: 'Facebook', Icon: FacebookIcon },
 ];
 
-function Footer({ showOrderBanner = true, showTopBorder = true }) {
+function Footer({ showTopBorder = true }) {
   return (
-    <footer className={`relative bg-gray-950 text-gray-300 mt-auto overflow-hidden ${showTopBorder ? 'border-t-2 border-black' : ''}`}>
-      {/* Order & Delivery banner */}
-      {showOrderBanner && (
-        <Link
-          to="/order-delivery"
-          className="group flex items-center justify-center gap-3 bg-[#E8F8F1] hover:bg-[#DCF3E9] text-gray-900 px-5 py-3.5 transition-colors"
-        >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white shadow-sm text-green-500 flex-shrink-0">
-            <WhatsAppIcon />
-          </span>
-          <span className="flex flex-col items-start leading-tight min-w-0 max-w-full">
-            <span className="text-sm font-semibold text-gray-900">Order via WhatsApp</span>
-            <span className="text-xs text-gray-900 whitespace-normal break-words">
-              Delivered in 4–7 days by our fastest courier partner ·{' '}
-              <span className="font-semibold underline underline-offset-2 group-hover:no-underline">
-                See how it works
-              </span>
-            </span>
-          </span>
-        </Link>
-      )}
-
+    <footer className={`relative bg-black text-white mt-auto overflow-hidden ${showTopBorder ? 'border-t-2 border-black' : ''}`}>
       {/* Main Footer */}
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-white/10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
 
           {/* Brand col */}
@@ -88,7 +68,7 @@ function Footer({ showOrderBanner = true, showTopBorder = true }) {
             <Link to="/" className="inline-block">
               <img src="/logoo.png" alt="Mayur" className="h-24 w-auto" />
             </Link>
-            <p className="mt-2 text-sm text-gray-400 leading-relaxed max-w-xs">
+            <p className="mt-2 text-sm text-white/70 leading-relaxed max-w-xs">
               Playful gadgets and kids' toys picked for quality. Fast delivery, easy returns, and a smile guaranteed.
             </p>
 
@@ -96,14 +76,14 @@ function Footer({ showOrderBanner = true, showTopBorder = true }) {
             <div className="flex flex-col gap-2.5 mt-6">
               <a
                 href={`tel:+${WHATSAPP_NUMBER}`}
-                className="inline-flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2.5 text-sm text-white/70 hover:text-white transition-colors"
               >
                 <PhoneIcon />
                 {CONTACT_PHONE_DISPLAY}
               </a>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2.5 text-sm text-white/70 hover:text-white transition-colors"
               >
                 <MailIcon />
                 {CONTACT_EMAIL}
@@ -119,7 +99,7 @@ function Footer({ showOrderBanner = true, showTopBorder = true }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-gray-900 hover:bg-white hover:border-white transition-all duration-200"
+                  className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/15 text-white hover:text-black hover:bg-white hover:border-white transition-all duration-200"
                 >
                   <Icon />
                 </a>
@@ -136,9 +116,9 @@ function Footer({ showOrderBanner = true, showTopBorder = true }) {
                   <li key={label}>
                     <Link
                       to={to}
-                      className="group inline-flex items-center text-sm text-gray-400 hover:text-white transition-colors"
+                      className="group inline-flex items-center text-sm text-white/70 hover:text-white transition-colors"
                     >
-                      <span className="w-0 group-hover:w-2.5 h-px bg-sky-400 mr-0 group-hover:mr-2 transition-all duration-200" />
+                      <span className="w-0 group-hover:w-2.5 h-px bg-white mr-0 group-hover:mr-2 transition-all duration-200" />
                       {label}
                     </Link>
                   </li>
@@ -152,7 +132,7 @@ function Footer({ showOrderBanner = true, showTopBorder = true }) {
       {/* Bottom bar */}
       <div className="relative border-t border-white/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-white/50">
             © {new Date().getFullYear()} Mayur. All rights reserved.
           </p>
         </div>

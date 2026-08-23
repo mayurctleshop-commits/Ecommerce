@@ -12,9 +12,10 @@ import { PRODUCTS_PAGE_SIZE } from '../lib/constants';
 function Products() {
   const [searchParams] = useSearchParams();
   const searchFromUrl = searchParams.get('search') || '';
+  const categoryFromUrl = searchParams.get('category') || '';
 
   const [categories, setCategories] = useState([]);
-  const [categoryId, setCategoryId] = useState('');
+  const [categoryId, setCategoryId] = useState(categoryFromUrl);
   const [searchInput, setSearchInput] = useState(searchFromUrl);
   const [search, setSearch] = useState(searchFromUrl);
 
@@ -32,13 +33,16 @@ function Products() {
   }, []);
 
   // Lets the navbar's search (which always navigates to /products?search=…)
-  // drive results here even if this page was already mounted — a plain
-  // useState initializer would only catch the very first navigation.
+  // and links like Buying Guides' "Shop Electronics" (?category=…) drive
+  // results here even if this page was already mounted — a plain useState
+  // initializer would only catch the very first navigation.
   useEffect(() => {
     setSearchInput(searchFromUrl);
     setSearch(searchFromUrl);
+    setCategoryId(categoryFromUrl);
     setPage(1);
-  }, [searchFromUrl]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchFromUrl, categoryFromUrl]);
 
   useEffect(() => {
     refresh();
@@ -144,7 +148,7 @@ function Products() {
         )}
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
 
       {quickViewProduct && (
         <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />

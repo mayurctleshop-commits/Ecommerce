@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import {
   createCategory,
+  deleteCategory,
   createProduct,
   getProduct,
   joinCsv,
@@ -11,6 +12,8 @@ import {
   updateProduct,
 } from '../../../lib/products';
 import ImageGalleryPicker from '../../../components/admin/ImageGalleryPicker';
+import ConfirmDialog from '../../../components/admin/ConfirmDialog';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 
 const emptyForm = {
   name: '',
@@ -89,6 +92,8 @@ function ProductForm() {
   const [categories, setCategories] = useState([]);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [addingCategory, setAddingCategory] = useState(false);
+  const [deleteCategoryTarget, setDeleteCategoryTarget] = useState(null); // { id, name }
+  const [deletingCategory, setDeletingCategory] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -171,6 +176,25 @@ function ProductForm() {
       setSubmitError(err.message);
     } finally {
       setAddingCategory(false);
+    }
+  }
+
+  async function handleDeleteCategory() {
+    if (!deleteCategoryTarget) return;
+    setDeletingCategory(true);
+    try {
+      await deleteCategory(deleteCategoryTarget.id);
+      setCategories((prev) => prev.filter((c) => c.id !== deleteCategoryTarget.id));
+      // Clear selection if the deleted category was selected
+      if (form.categoryId === deleteCategoryTarget.id) {
+        updateField('categoryId', '');
+      }
+      setDeleteCategoryTarget(null);
+    } catch (err) {
+      setSubmitError(err.message);
+      setDeleteCategoryTarget(null);
+    } finally {
+      setDeletingCategory(false);
     }
   }
 
@@ -269,7 +293,14 @@ function ProductForm() {
   }
 
   if (loading) {
-    return <p className="text-sm text-gray-400">Loading…</p>;
+    return (
+      <div className="flex flex-col items-center justify-center py-24 gap-4">
+        <LoadingSpinner size="lg" color="forest" />
+        <p className="text-xs font-medium tracking-widest uppercase text-gray-400 animate-pulse">
+          Loading form…
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -312,6 +343,21 @@ function ProductForm() {
                   </option>
                 ))}
               </select>
+              {/* Delete button — only enabled when a category is selected */}
+              <button
+                type="button"
+                title="Delete selected category"
+                disabled={!form.categoryId}
+                onClick={() => {
+                  const cat = categories.find((c) => c.id === form.categoryId);
+                  if (cat) setDeleteCategoryTarget(cat);
+                }}
+                className="shrink-0 flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 text-gray-400 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+                </svg>
+              </button>
             </div>
             <div className="flex gap-2 mt-2">
               <input
@@ -332,6 +378,19 @@ function ProductForm() {
             </div>
             {errors.categoryId && <p className="text-xs text-red-500 mt-1">{errors.categoryId}</p>}
           </div>
+
+          {/* Category delete confirmation */}
+          <ConfirmDialog
+            open={Boolean(deleteCategoryTarget)}
+            tone="danger"
+            title="Delete category?"
+            message={`"${deleteCategoryTarget?.name}" will be permanently deleted. Products using it will become uncategorised.`}
+            confirmLabel="Delete"
+            dismissLabel="Cancel"
+            loading={deletingCategory}
+            onConfirm={handleDeleteCategory}
+            onDismiss={() => setDeleteCategoryTarget(null)}
+          />
 
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1.5">Description *</label>

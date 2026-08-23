@@ -34,7 +34,7 @@ function NotFound() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to="/"
-              className="w-full sm:w-auto text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-8 py-3.5 transition-colors"
+              className="w-full sm:w-auto text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-8 py-3.5 transition-colors"
             >
               Back to home
             </Link>
@@ -48,7 +48,7 @@ function NotFound() {
         </div>
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

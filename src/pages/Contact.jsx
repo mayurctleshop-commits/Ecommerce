@@ -212,7 +212,7 @@ function Contact() {
         </section>
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

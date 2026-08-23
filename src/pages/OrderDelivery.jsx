@@ -89,7 +89,7 @@ Add products to your cart, and your order is instantly sent to us on WhatsApp wi
               </p>
               <Link
                 to="/products"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-6 py-3.5 transition-colors"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-6 py-3.5 transition-colors"
               >
                 Browse products
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
@@ -225,7 +225,7 @@ Add products to your cart, and your order is instantly sent to us on WhatsApp wi
             </p>
             <Link
               to="/faq"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-6 py-3.5 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-6 py-3.5 transition-colors"
             >
               Visit FAQ
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
@@ -237,7 +237,7 @@ Add products to your cart, and your order is instantly sent to us on WhatsApp wi
 
       </main>
 
-      <Footer showOrderBanner={false} />
+      <Footer />
     </div>
   );
 }

@@ -42,15 +42,14 @@ const FacebookIcon = () => (
 );
 
 const socialLinks = [
-  { href: 'https://instagram.com', label: 'Instagram', Icon: InstagramIcon },
+  { href: 'https://www.instagram.com/_mayur_eshop_?igsi=bHF3bHBjbHVmYWp4', label: 'Instagram', Icon: InstagramIcon },
   { href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', Icon: WhatsAppIcon },
-  { href: 'https://facebook.com', label: 'Facebook', Icon: FacebookIcon },
+  { href: 'https://www.facebook.com/share/1L8a7aCUZi/', label: 'Facebook', Icon: FacebookIcon },
 ];
 
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/products', label: 'Collections' },
-  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -115,7 +114,7 @@ function Navbar() {
                 end={to === '/'}
                 className={({ isActive }) =>
                   `px-4 py-1.5 text-sm font-medium rounded-full transition-colors ${
-                    isActive ? 'bg-gray-900 text-white' : 'text-gray-500 hover:text-gray-900'
+                    isActive ? 'bg-brand-green text-white' : 'text-gray-500 hover:text-gray-900'
                   }`
                 }
               >
@@ -161,7 +160,7 @@ function Navbar() {
             <div className="w-px h-5 bg-gray-200 mx-2" />
             <Link
               to="/cart"
-              className="relative flex items-center gap-2 pl-4 pr-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-700 transition-colors"
+              className="relative flex items-center gap-2 pl-4 pr-4 py-2 bg-brand-green text-white text-sm font-medium rounded-full hover:bg-brand-green-dark transition-colors"
             >
               <CartIcon />
               Cart
@@ -175,7 +174,7 @@ function Navbar() {
 
           {/* Mobile: Cart + Hamburger */}
           <div className="flex md:hidden items-center gap-2 z-10">
-            <Link to="/cart" className="relative flex items-center gap-1.5 pl-3 pr-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-full hover:bg-gray-700 transition-colors">
+            <Link to="/cart" className="relative flex items-center gap-1.5 pl-3 pr-3 py-1.5 bg-brand-green text-white text-xs font-medium rounded-full hover:bg-brand-green-dark transition-colors">
               <CartIcon />
               Cart
               {itemCount > 0 && (
@@ -236,7 +235,7 @@ function Navbar() {
             <button
               type="submit"
               aria-label="Search"
-              className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-gray-900 text-white hover:bg-gray-700 transition-colors"
+              className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-brand-green text-white hover:bg-brand-green-dark transition-colors"
             >
               <SearchIcon className="w-4 h-4" />
             </button>
@@ -252,7 +251,7 @@ function Navbar() {
                 onClick={closeSidebar}
                 className={({ isActive }) =>
                   `text-base font-medium px-4 py-3.5 rounded-xl transition-colors ${
-                    isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
+                    isActive ? 'bg-brand-green text-white' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
                   }`
                 }
               >
@@ -265,7 +264,7 @@ function Navbar() {
             <Link
               to="/cart"
               onClick={closeSidebar}
-              className="text-base font-semibold text-white bg-gray-900 hover:bg-gray-700 px-4 py-3.5 rounded-xl transition-colors text-center mt-1"
+              className="text-base font-semibold text-white bg-brand-green hover:bg-brand-green-dark px-4 py-3.5 rounded-xl transition-colors text-center mt-1"
             >
               Cart ({itemCount})
             </Link>

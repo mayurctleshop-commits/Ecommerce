@@ -8,7 +8,7 @@ const WhatsAppIcon = (props) => (
 );
 
 const ChevronIcon = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" {...props}>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" {...props}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
   </svg>
 );
@@ -51,64 +51,96 @@ const faqs = [
 function Faq() {
   const [openIndex, setOpenIndex] = useState(0);
 
+  const toggleFAQ = (index) => {
+    setOpenIndex(openIndex === index ? -1 : index);
+  };
+
   return (
-    <section className="bg-gray-50 py-16 sm:py-24">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-      <div className="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-3xl shadow-sm p-6 sm:p-10 lg:p-14">
+    <section className="bg-white py-16 sm:py-24 lg:py-32">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+          
+          {/* Left Column: Sticky Header & CTA */}
+          <div className="lg:w-1/3 lg:sticky lg:top-32 h-fit">
+            <span className="text-emerald-600 font-semibold tracking-wider uppercase text-sm">
+              Support
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
+              Frequently asked questions
+            </h2>
+            <p className="mt-4 text-lg text-gray-500 leading-relaxed">
+              Everything you need to know about placing an order, payments, and delivery.
+            </p>
 
-        {/* Header */}
-        <div className="text-center max-w-xl mx-auto">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/15 rounded-full px-3.5 py-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
-            FAQ
-          </span>
-          <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
-            Frequently asked questions
-          </h2>
-        </div>
-
-        {/* Q&A grid */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-          {faqs.map(({ q, a }, i) => {
-            const isOpen = openIndex === i;
-            return (
-              <div key={q} className="bg-white/10 rounded-2xl p-5 sm:p-6">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? -1 : i)}
-                  className="w-full flex items-start justify-between gap-4 text-left"
+            {/* CTA Card */}
+            <div className="mt-10 bg-emerald-50 rounded-3xl p-8 border border-emerald-100 relative overflow-hidden">
+              {/* Decorative background element */}
+              <div className="absolute -top-12 -right-12 w-32 h-32 bg-emerald-200 rounded-full blur-3xl opacity-50"></div>
+              
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold text-emerald-950">Still have questions?</h3>
+                <p className="mt-2 text-sm text-emerald-800/80 leading-relaxed">
+                  Can't find the answer you're looking for? Message us directly and our team will get back to you right away.
+                </p>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 flex w-full items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl px-5 py-3.5 transition-all shadow-sm shadow-emerald-200 hover:shadow-md hover:shadow-emerald-300 hover:-translate-y-0.5 active:translate-y-0"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-white">{q}</span>
-                  <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-white shadow-sm flex items-center justify-center text-emerald-700">
-                    <ChevronIcon className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-                  </span>
-                </button>
-                {isOpen && (
-                  <p className="mt-3 text-sm text-emerald-50 leading-relaxed pr-10">{a}</p>
-                )}
+                  <WhatsAppIcon className="w-5 h-5" />
+                  Chat on WhatsApp
+                </a>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          </div>
 
-        {/* CTA */}
-        <div className="mt-10 max-w-lg mx-auto text-center bg-white/10 border border-white/15 rounded-2xl p-6 sm:p-8">
-          <h3 className="text-xl font-bold text-white">Still have questions?</h3>
-          <p className="mt-2 text-sm text-emerald-50 leading-relaxed">
-            Can't find the answer you're looking for? Message us on WhatsApp and our team
-            will get back to you right away.
-          </p>
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-700 text-sm font-semibold rounded-full px-5 py-3 transition-colors"
-          >
-            <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
-            Chat on WhatsApp
-          </a>
+          {/* Right Column: Accordion List */}
+          <div className="lg:w-2/3">
+            <div className="divide-y divide-gray-200/80 border-t border-gray-200/80">
+              {faqs.map(({ q, a }, i) => {
+                const isOpen = openIndex === i;
+                return (
+                  <div key={q} className="py-6 sm:py-8">
+                    <button
+                      type="button"
+                      onClick={() => toggleFAQ(i)}
+                      className="w-full flex items-center justify-between gap-6 text-left group"
+                      aria-expanded={isOpen}
+                    >
+                      <span className={`text-base sm:text-lg font-semibold transition-colors duration-200 ${
+                        isOpen ? 'text-emerald-600' : 'text-gray-900 group-hover:text-emerald-600'
+                      }`}>
+                        {q}
+                      </span>
+                      <span className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all duration-300 ${
+                        isOpen 
+                          ? 'border-emerald-600 bg-emerald-600 text-white rotate-180' 
+                          : 'border-gray-200 bg-transparent text-gray-400 group-hover:border-emerald-200 group-hover:bg-emerald-50 group-hover:text-emerald-500'
+                      }`}>
+                        <ChevronIcon className="w-4 h-4" />
+                      </span>
+                    </button>
+                    
+                    {/* CSS Grid trick for smooth height transition */}
+                    <div 
+                      className={`grid transition-all duration-300 ease-in-out ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="text-gray-600 leading-relaxed pr-10 sm:pr-14 text-sm sm:text-base">
+                          {a}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          
         </div>
-      </div>
       </div>
     </section>
   );
