@@ -4,10 +4,12 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import StockBadge from '../components/StockBadge';
 import ProductCard from '../components/ProductCard';
-import { getExpectedDeliveryDate, getProduct, listRelatedProducts } from '../lib/products';
+import { getExpectedDeliveryDate, getProduct, getPrimaryImageUrl, listRelatedProducts } from '../lib/products';
 import { useCart } from '../context/CartContext';
 import { WHATSAPP_NUMBER } from '../lib/constants';
-import { buildWhatsAppLink } from '../lib/whatsapp';
+import { buildOrderMessage, buildWhatsAppLink } from '../lib/whatsapp';
+import { createPendingOrder } from '../lib/orders';
+import { getBusinessErrorMessage } from '../lib/errors';
 
 const TruckIcon = () => (
   <svg className="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -36,6 +38,8 @@ function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const [validationError, setValidationError] = useState('');
   const [added, setAdded] = useState(false);
+  const [buyNowSubmitting, setBuyNowSubmitting] = useState(false);
+  const [buyNowError, setBuyNowError] = useState('');
 
   useEffect(() => {
     setLoading(true);
@@ -59,18 +63,49 @@ function ProductDetail() {
       .catch(() => setRelatedProducts([]));
   }, [product?.category_id, product?.id]);
 
-  function handleAddToCart() {
+  function validateVariants() {
     if (product.colors?.length > 0 && !color) {
       setValidationError('Please select a color.');
-      return;
+      return false;
     }
     if (product.sizes?.length > 0 && !size) {
       setValidationError('Please select a size.');
-      return;
+      return false;
     }
     setValidationError('');
+    return true;
+  }
+
+  function handleAddToCart() {
+    if (!validateVariants()) return;
     addItem(product, { color, size, quantity });
     setAdded(true);
+  }
+
+  async function handleBuyNow() {
+    if (!validateVariants()) return;
+    setBuyNowSubmitting(true);
+    setBuyNowError('');
+    try {
+      const payload = [{
+        product_id: product.id,
+        quantity,
+        color: color || null,
+        size: size || null,
+      }];
+      const result = await createPendingOrder(payload);
+      const itemsWithImages = result.items.map((item) => ({
+        ...item,
+        imageUrl: getPrimaryImageUrl(product),
+      }));
+      const message = buildOrderMessage(result.order_id, itemsWithImages, result.total_amount);
+      const href = buildWhatsAppLink(message, WHATSAPP_NUMBER);
+      window.open(href, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      setBuyNowError(getBusinessErrorMessage(err, "Couldn't place your order. Please try again."));
+    } finally {
+      setBuyNowSubmitting(false);
+    }
   }
 
   if (loading) {
@@ -239,20 +274,36 @@ function ProductDetail() {
 
             {validationError && <p className="text-xs text-red-500">{validationError}</p>}
             {added && <p className="text-xs text-emerald-600">Added to cart.</p>}
+            {buyNowError && <p className="text-xs text-red-500">{buyNowError}</p>}
 
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              disabled={outOfStock}
-              className="w-full sm:w-auto text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-8 py-3.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              {outOfStock ? 'Out of Stock' : 'Add to Cart'}
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                id="add-to-cart-btn"
+                onClick={handleAddToCart}
+                disabled={outOfStock}
+                className="flex-1 sm:flex-none text-sm font-semibold text-white bg-brand-green hover:bg-brand-green-dark rounded-full px-8 py-3.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {outOfStock ? 'Out of Stock' : 'Add to Cart'}
+              </button>
+
+              {!outOfStock && (
+                <button
+                  type="button"
+                  id="buy-now-btn"
+                  onClick={handleBuyNow}
+                  disabled={buyNowSubmitting}
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-full px-8 py-3.5 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {buyNowSubmitting ? 'Placing order…' : 'Buy Now'}
+                </button>
+              )}
+            </div>
 
             {/* Bulk Order / Wholesale Inquiry */}
             <div className="flex flex-col gap-2 rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
               <p className="text-sm text-gray-700">
-                Need this product in bulk?{' '}
+                <span className="font-bold text-emerald-700 text-base">Need this product in bulk?</span>{' '}
                 <span className="text-gray-500">Contact us on WhatsApp for wholesale pricing.</span>
               </p>
               <a
