@@ -8,6 +8,7 @@ import {
   markDelivered,
 } from '../../../lib/orders';
 import ConfirmDialog from '../../../components/admin/ConfirmDialog';
+import CreateOrderModal from '../../../components/admin/CreateOrderModal';
 import { getBusinessErrorMessage } from '../../../lib/errors';
 import { ORDERS_PAGE_SIZE } from '../../../lib/constants';
 import LoadingSpinner from '../../../components/LoadingSpinner';
@@ -155,6 +156,9 @@ function OrdersList() {
   const [clearAllOpen, setClearAllOpen] = useState(false);
   const [clearingAll, setClearingAll] = useState(false);
 
+  // Create-Order modal state
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+
   useEffect(() => {
     refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -230,20 +234,35 @@ function OrdersList() {
           <p className="text-sm text-gray-500">WhatsApp orders awaiting confirmation.</p>
         </div>
 
-        {/* Clear All — shown only when there are orders */}
-        {!loading && orders.length > 0 && (
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Create Order */}
           <button
-            id="clear-all-orders-btn"
+            id="create-order-btn"
             type="button"
-            onClick={() => setClearAllOpen(true)}
-            className="shrink-0 flex items-center gap-1.5 text-xs font-medium text-red-600 border border-red-200 bg-red-50 hover:bg-red-100 rounded-lg px-3 py-2 transition-colors"
+            onClick={() => setCreateModalOpen(true)}
+            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-forest-600 hover:bg-forest-700 rounded-lg px-3 py-2 transition-colors"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3.5 h-3.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
-            Clear all orders
+            Create Order
           </button>
-        )}
+
+          {/* Clear All — shown only when there are orders */}
+          {!loading && orders.length > 0 && (
+            <button
+              id="clear-all-orders-btn"
+              type="button"
+              onClick={() => setClearAllOpen(true)}
+              className="flex items-center gap-1.5 text-xs font-medium text-red-600 border border-red-200 bg-red-50 hover:bg-red-100 rounded-lg px-3 py-2 transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3.5 h-3.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+              </svg>
+              Clear all orders
+            </button>
+          )}
+        </div>
       </div>
 
       {actionError && <p className="text-sm text-red-500 mb-4">{actionError}</p>}
@@ -382,6 +401,17 @@ function OrdersList() {
         loading={clearingAll}
         onConfirm={handleClearAll}
         onDismiss={() => setClearAllOpen(false)}
+      />
+
+      {/* Create Order modal */}
+      <CreateOrderModal
+        open={createModalOpen}
+        onClose={() => setCreateModalOpen(false)}
+        onCreated={() => {
+          setCreateModalOpen(false);
+          setPage(1);
+          refresh();
+        }}
       />
     </div>
   );

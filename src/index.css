@@ -19,4 +19,15 @@
      edit here instead of hunting through every page. */
   --color-brand-green: #000000;
   --color-brand-green-dark: #1a1a1a;
+
+  --animate-slide-in-right: slide-in-right 0.25s ease-out;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }

@@ -34,7 +34,7 @@ function HeroSlider({ slides = [] }) {
   // ── Skeleton while slides haven't loaded yet ──────────────────────────────
   if (slides.length === 0) {
     return (
-      <div className="relative w-full bg-gray-100 h-[220px] sm:h-[340px] md:h-[440px] animate-pulse" />
+      <div className="relative w-full bg-gray-100 aspect-[16/9] sm:aspect-[21/9] md:aspect-[21/8] animate-pulse" />
     );
   }
 
@@ -52,7 +52,7 @@ function HeroSlider({ slides = [] }) {
             <img
               src={slide.cloudinary_url}
               alt="Promo banner"
-              className="w-full h-[220px] sm:h-[340px] md:h-[440px] object-cover"
+              className="w-full aspect-[16/9] sm:aspect-[21/9] md:aspect-[21/8] object-cover object-top"
               draggable={false}
             />
           </div>
