@@ -174,7 +174,7 @@ function ProductDetail() {
               )}
             </div>
 
-          
+
 
             {product.colors?.length > 0 && (
               <div>
@@ -271,22 +271,31 @@ function ProductDetail() {
               </a>
             </div>
 
-              <div className="mt-4">
+            <div className="mt-4">
               <h4 className="text-lg font-medium text-gray-700 mb-1.5">Product Description</h4>
               <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{product.description}</p>
             </div>
 
             {/* Refund & delivery */}
             <div className="flex flex-col gap-3 rounded-2xl bg-gray-50 p-4">
-              {product.estimated_delivery_days != null && (
-                <div className="flex items-center gap-2.5 text-sm text-gray-700">
-                  <TruckIcon />
-                  <span>
-                    Expected delivery by{' '}
-                    <span className="font-medium text-gray-900">{getExpectedDeliveryDate(product.estimated_delivery_days)}</span>
-                  </span>
-                </div>
-              )}
+              <div className="flex items-center gap-2.5 text-sm text-gray-700">
+                <TruckIcon />
+                <span>
+                  {product.estimated_delivery_days != null ? (
+                    <>
+                      Expected delivery by{' '}
+                      <span className="font-medium text-gray-900">
+                        {getExpectedDeliveryDate(product.estimated_delivery_days)}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Estimated delivery in{' '}
+                      <span className="font-medium text-gray-900">3–7 business days</span>
+                    </>
+                  )}
+                </span>
+              </div>
               <div className="flex items-center gap-2.5 text-sm text-gray-700">
                 <RefundIcon />
                 <span>
@@ -298,11 +307,11 @@ function ProductDetail() {
                     'Non-Refundable'
                   )}
                 </span>
-                
+
               </div>
               <p className="text-sm text-gray-500">
-  Delivery charges are not included.
-</p>
+                Delivery charges are not included.
+              </p>
             </div>
 
             {/* Specifications */}
